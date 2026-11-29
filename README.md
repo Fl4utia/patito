@@ -255,7 +255,30 @@ También se pueden ejecutar por área:
 python -m pytest tests/test_scanner.py -v
 python -m pytest tests/test_semantica.py -v
 python -m pytest tests/test_cuadruplos.py -v
+python -m pytest tests/test_programas.py -v
 ```
+
+### Pruebas básicas (programas completos)
+
+[`tests/programas/`](./tests/programas/) contiene programas que se pueden
+correr a mano con `--run` (piden datos con `read`):
+
+| Programa | Qué valida |
+|---|---|
+| `factorial_main.txt` | Factorial con ciclo directamente en `main`. |
+| `factorial_ciclico.txt` | Factorial con ciclo dentro de una función. |
+| `factorial_recursivo.txt` | Factorial recursivo. |
+| `fibonacci_main.txt` | Serie de Fibonacci en `main`. |
+| `fibonacci_ciclico.txt` | Fibonacci con ciclo dentro de una función. |
+| `fibonacci_recursivo.txt` | Fibonacci recursivo (doble llamada). |
+| `control_flujo.txt` | `if`/`else` anidados, `while` anidados, ciclos que no entran, precedencia, signos y `float`. |
+| `contextos.txt` | Globales modificadas desde funciones, funciones que llaman funciones, llamadas en argumentos y condiciones, y locales conservadas en cada nivel de recursión. |
+
+```bash
+python -m generated.main tests/programas/factorial_recursivo.txt --run
+```
+
+`tests/test_programas.py` los ejecuta con entradas fijas y compara la salida.
 
 Las pruebas cubren el scanner, el parser, las tablas semánticas, el cubo, las
 validaciones, la generación de cuádruplos (expresiones, estatutos, control y

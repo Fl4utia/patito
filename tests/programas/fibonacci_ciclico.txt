@@ -1,0 +1,29 @@
+program fibciclo;
+var n, i : int;
+
+int fibonacci(k : int) [
+    var a, b, sig, j : int;
+    {
+        a = 0;
+        b = 1;
+        j = 0;
+        while (j < k) do {
+            sig = a + b;
+            a = b;
+            b = sig;
+            j = j + 1;
+        };
+        return a;
+    }
+];
+
+main {
+    print("Fibonacci (ciclico en funcion). Cuantos terminos?");
+    read(n);
+    i = 0;
+    while (i < n) do {
+        print("fib(", i, ") =", fibonacci(i));
+        i = i + 1;
+    };
+}
+end

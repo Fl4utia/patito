@@ -1,0 +1,22 @@
+program factrec;
+var n : int;
+
+int factorial(k : int) [
+    {
+        if (k < 2) {
+            return 1;
+        };
+        return k * factorial(k - 1);
+    }
+];
+
+main {
+    print("Factorial (recursivo). Dame n:");
+    read(n);
+    if (n < 0) {
+        print("No existe el factorial de un negativo");
+    } else {
+        print("El factorial de", n, "es", factorial(n));
+    };
+}
+end

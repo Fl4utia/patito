@@ -1,0 +1,81 @@
+program contextos;
+var g, total : int;
+    r : float;
+
+void incrementa(cuanto : int) [
+    {
+        g = g + cuanto;
+    }
+];
+
+int cuadrado(v : int) [
+    var c : int;
+    {
+        c = v * v;
+        return c;
+    }
+];
+
+int suma_cuadrados(p : int, q : int) [
+    var s1, s2 : int;
+    {
+        s1 = cuadrado(p);
+        s2 = cuadrado(q);
+        incrementa(1);
+        return s1 + s2;
+    }
+];
+
+float promedio(x1 : float, x2 : float, x3 : float) [
+    {
+        return (x1 + x2 + x3) / 3.0;
+    }
+];
+
+int profundidad(d : int) [
+    var local : int;
+    {
+        local = d * 10;
+        if (d > 0) {
+            total = profundidad(d - 1);
+        };
+        print("nivel", d, "conserva local =", local);
+        return local;
+    }
+];
+
+main {
+    print("1) void modifica una global");
+    g = 0;
+    incrementa(5);
+    incrementa(g);
+    print("g =", g);
+
+    print("2) funcion que llama a funciones (contextos anidados)");
+    total = suma_cuadrados(3, 4);
+    print("3^2 + 4^2 =", total, "y g =", g);
+
+    print("3) llamadas anidadas en argumentos");
+    print("cuadrado(cuadrado(2)) =", cuadrado(cuadrado(2)));
+    print("suma_cuadrados(cuadrado(1), 2 + 1) =", suma_cuadrados(cuadrado(1), 2 + 1));
+
+    print("4) parametros float y llamada dentro de expresion");
+    r = promedio(1.0, 2.0, 6.0) * 2.0;
+    print("promedio * 2 =", r);
+    print("cuadrado(3) + cuadrado(2) * 2 =", cuadrado(3) + cuadrado(2) * 2);
+
+    print("5) recursion: cada llamada conserva sus locales");
+    total = profundidad(3);
+    print("regreso de profundidad =", total);
+
+    print("6) llamada dentro de condiciones y ciclos");
+    g = 0;
+    while (cuadrado(g) < 20) do {
+        if (cuadrado(g) > 8) {
+            print(g, "al cuadrado pasa de 8");
+        };
+        incrementa(1);
+    };
+    print("g final =", g);
+}
+end

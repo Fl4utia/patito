@@ -1,0 +1,27 @@
+program factciclo;
+var n, res : int;
+
+int factorial(k : int) [
+    var acum, i : int;
+    {
+        acum = 1;
+        i = 2;
+        while (i < k + 1) do {
+            acum = acum * i;
+            i = i + 1;
+        };
+        return acum;
+    }
+];
+
+main {
+    print("Factorial (ciclico en funcion). Dame n:");
+    read(n);
+    if (n < 0) {
+        print("No existe el factorial de un negativo");
+    } else {
+        res = factorial(n);
+        print("El factorial de", n, "es", res);
+    };
+}
+end

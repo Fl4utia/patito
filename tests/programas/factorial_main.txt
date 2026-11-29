@@ -1,0 +1,18 @@
+program factmain;
+var n, i, fact : int;
+main {
+    print("Factorial (en el main). Dame n:");
+    read(n);
+    if (n < 0) {
+        print("No existe el factorial de un negativo");
+    } else {
+        fact = 1;
+        i = 1;
+        while (i < n + 1) do {
+            fact = fact * i;
+            i = i + 1;
+        };
+        print("El factorial de", n, "es", fact);
+    };
+}
+end

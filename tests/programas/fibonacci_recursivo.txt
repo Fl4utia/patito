@@ -1,0 +1,22 @@
+program fibrec;
+var n, i : int;
+
+int fibonacci(k : int) [
+    {
+        if (k < 2) {
+            return k;
+        };
+        return fibonacci(k - 1) + fibonacci(k - 2);
+    }
+];
+
+main {
+    print("Fibonacci (recursivo). Cuantos terminos?");
+    read(n);
+    i = 0;
+    while (i < n) do {
+        print("fib(", i, ") =", fibonacci(i));
+        i = i + 1;
+    };
+}
+end
